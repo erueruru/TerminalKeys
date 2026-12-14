@@ -1,1 +1,1 @@
-6002874d3f68bba46f94a5f6c20f117475bb07f751f4eb9b64b161b58570042f  TerminalKeys-macOS.zip
+40670d66543b250dfd7edbcf082ab7ba3d53a5925c4afa76085bcf13f5510c0d  TerminalKeys-v1.0.0-macOS.zip
