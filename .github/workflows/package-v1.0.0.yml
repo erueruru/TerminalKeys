@@ -1,0 +1,52 @@
+name: Publish TerminalKeys v1.0.0 macOS assets
+on:
+  push:
+    branches: ['release/v1.0.0']
+    paths: ['.github/workflows/package-v1.0.0.yml']
+permissions:
+  contents: write
+concurrency: terminalkeys-publish-v1-0-0
+jobs:
+  package:
+    if: github.repository == 'erueruru/TerminalKeys' && github.actor == 'erueruru'
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - name: Build the verified v1.0.0 source for Apple silicon and Intel
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v1.0.0 https://github.com/erueruru/TerminalKeys.git source
+          cd source
+          test "$(git rev-parse HEAD)" = "c7fc8fa0fc171ff340d7f1997eadec55d9eadbb1"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)" = 1.0.0
+          sh build.sh
+          mkdir ../package
+          cp -R Output/TerminalKeys.app LICENSE 使用说明.txt ../package/
+          cd ../package
+          lipo -verify_arch arm64 x86_64 TerminalKeys.app/Contents/MacOS/TerminalKeys
+          codesign --verify --strict --deep --all-architectures TerminalKeys.app
+          export COPYFILE_DISABLE=1
+          zip -X -q -r ../TerminalKeys-v1.0.0-macOS.zip TerminalKeys.app LICENSE 使用说明.txt
+          cd ..
+          ditto -x -k TerminalKeys-v1.0.0-macOS.zip verify
+          codesign --verify --strict --deep --all-architectures verify/TerminalKeys.app
+          cmp source/使用说明.txt verify/使用说明.txt
+          cmp source/LICENSE verify/LICENSE
+          shasum -a 256 TerminalKeys-v1.0.0-macOS.zip > SHA256SUMS.txt
+          shasum -a 256 -c SHA256SUMS.txt
+
+      - name: Add the versioned archive and checksum without replacing any assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: erueruru/TerminalKeys
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/erueruru/TerminalKeys/git/ref/tags/v1.0.0 --jq .object.sha)" = "c7fc8fa0fc171ff340d7f1997eadec55d9eadbb1"
+          test "$(gh api repos/erueruru/TerminalKeys/releases/tags/v1.0.0 --jq .id)" = 481088974
+          gh release upload v1.0.0 TerminalKeys-v1.0.0-macOS.zip SHA256SUMS.txt
+          for file in TerminalKeys-v1.0.0-macOS.zip SHA256SUMS.txt; do
+            sum=$(shasum -a 256 "$file" | cut -d ' ' -f 1)
+            gh api repos/erueruru/TerminalKeys/releases/481088974/assets | jq -e --arg f "$file" --arg h "sha256:$sum" 'any(.[]; .name==$f and .digest==$h and .state=="uploaded")'
+          done
