@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleName</key><string>TerminalKeys</string>
+  <key>CFBundleDisplayName</key><string>终端快捷键</string>
+  <key>CFBundleExecutable</key><string>TerminalKeys</string>
+  <key>CFBundleIdentifier</key><string>local.eru.terminalkeys</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundleShortVersionString</key><string>1.0.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>NSHumanReadableCopyright</key><string>TerminalKeys · 2026</string>
+  <key>NSInputMonitoringUsageDescription</key><string>用户主动开启终端跟随后，浮窗会在终端位于前台时高亮已收录的快捷键。不会保存输入内容。</string>
+</dict></plist>

@@ -1,0 +1,13 @@
+.DS_Store
+._*
+/Output/
+/dist/
+*.zip
+*.app/
+*.dSYM/
+*.o
+*.swp
+*.xcuserstate
+xcuserdata/
+.env
+.env.*
