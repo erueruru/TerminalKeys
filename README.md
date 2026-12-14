@@ -22,7 +22,11 @@
 
 支持 macOS 13 及以上版本，兼容 Apple 芯片和 Intel 处理器。界面为简体中文。
 
-从 [Releases](https://github.com/erueruru/TerminalKeys/releases) 下载应用压缩包，解压后将 `TerminalKeys.app` 拖入「应用程序」。应用采用本地临时签名，未经 Apple 公证。也可以在本机从源码构建。
+[下载 TerminalKeys v1.0.0（macOS 通用版）](https://github.com/erueruru/TerminalKeys/releases/download/v1.0.0/TerminalKeys-macOS.zip) · [版本说明](https://github.com/erueruru/TerminalKeys/releases/tag/v1.0.0) · [SHA256SUMS.txt](SHA256SUMS.txt)
+
+解压 `TerminalKeys-macOS.zip`，将 `TerminalKeys.app` 拖入「应用程序」。压缩包内附使用说明和源码。应用采用本地临时签名，未经 Apple 公证。也可以在本机从源码构建。
+
+如需校验，将 [SHA256SUMS.txt](https://raw.githubusercontent.com/erueruru/TerminalKeys/main/SHA256SUMS.txt) 和压缩包保存在同一目录，然后在该目录运行 `shasum -a 256 -c SHA256SUMS.txt`。
 
 ### 从源码构建
 
