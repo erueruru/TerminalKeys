@@ -24,10 +24,16 @@ jobs:
           mkdir ../package
           cp -R Output/TerminalKeys.app LICENSE 使用说明.txt ../package/
           cd ../package
-          lipo -verify_arch arm64 x86_64 TerminalKeys.app/Contents/MacOS/TerminalKeys
+          lipo TerminalKeys.app/Contents/MacOS/TerminalKeys -verify_arch arm64 x86_64
           codesign --verify --strict --deep --all-architectures TerminalKeys.app
-          export COPYFILE_DISABLE=1
-          zip -X -q -r ../TerminalKeys-v1.0.0-macOS.zip TerminalKeys.app LICENSE 使用说明.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+          with ZipFile("../TerminalKeys-v1.0.0-macOS.zip", "w", ZIP_DEFLATED, compresslevel=9) as archive:
+              for item in [*sorted(Path("TerminalKeys.app").rglob("*")), Path("LICENSE"), Path("使用说明.txt")]:
+                  if item.is_file():
+                      archive.write(item)
+          PY
           cd ..
           ditto -x -k TerminalKeys-v1.0.0-macOS.zip verify
           codesign --verify --strict --deep --all-architectures verify/TerminalKeys.app
